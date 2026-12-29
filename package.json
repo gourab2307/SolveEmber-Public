@@ -1,0 +1,13 @@
+{
+  "name": "solveember",
+  "private": true,
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build": "npm --prefix server ci && npm --prefix frontend ci && npm --prefix frontend run build",
+    "start": "npm --prefix server start",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:server": "npm --prefix server run dev"
+  }
+}

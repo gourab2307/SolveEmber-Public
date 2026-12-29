@@ -1,0 +1,16 @@
+# Compiler quota migration (prepared, not applied)
+
+`database/cpp_migration/migrations/15_execution_quota.sql` adds three InnoDB tables only. `execution_quota_lock` serializes reservations across Node processes. `execution_quota_windows` stores reserved, attempted and confirmed job counts. `execution_quota_jobs` records each job reservation and references `users.user_id`; it stores no source code, input, output, provider token or credentials. Existing users, submissions and progress are untouched. Apply only to `codebench_cpp` after the base schema exists. MySQL DDL is not transactionally reversible; back up first and do not rerun a partially applied SQL file without inspecting the three objects.
+
+```sh
+mysqldump -u root -p --single-transaction --routines --triggers codebench_cpp > codebench_cpp_before_quota.sql
+mysql -u root -p codebench_cpp < database/cpp_migration/migrations/15_execution_quota.sql
+mysql -u root -p codebench_cpp -e "SHOW TABLES LIKE 'execution_quota%'; SELECT COUNT(*) AS lock_rows FROM execution_quota_lock; SELECT COUNT(*) AS reserved_jobs FROM execution_quota_jobs; SELECT COUNT(*) AS usage_windows FROM execution_quota_windows;"
+mysql -u root -p codebench_cpp -e "SELECT TABLE_NAME, COLUMN_NAME, COLUMN_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = 'codebench_cpp' AND TABLE_NAME IN ('execution_quota_lock','execution_quota_windows','execution_quota_jobs') ORDER BY TABLE_NAME, ORDINAL_POSITION; SELECT TABLE_NAME, INDEX_NAME, SEQ_IN_INDEX, COLUMN_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = 'codebench_cpp' AND TABLE_NAME IN ('execution_quota_windows','execution_quota_jobs') ORDER BY TABLE_NAME, INDEX_NAME, SEQ_IN_INDEX; SELECT TABLE_NAME, CONSTRAINT_NAME, REFERENCED_TABLE_NAME FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA = 'codebench_cpp' AND TABLE_NAME = 'execution_quota_jobs' AND REFERENCED_TABLE_NAME IS NOT NULL;"
+```
+
+Set `JUDGE0_QUOTA_MONTHLY_GLOBAL_JOBS=90000`, `JUDGE0_QUOTA_DAILY_GLOBAL_JOBS=3000`, `JUDGE0_QUOTA_DAILY_USER_JOBS=150`, `JUDGE0_QUOTA_MINUTE_GLOBAL_JOBS=50`, and `JUDGE0_MAX_CONCURRENT_JOBS=3` as needed. Windows use the **MySQL UTC clock**: calendar minute, day and month reset at 00 boundaries in UTC. A reservation charges all four budgets before POST. `attempted_jobs` advances immediately before POST; `confirmed_jobs` advances after a valid token. If creation times out or fails ambiguously, the reserved/attempted charge stays; polling does not consume a job. No automatic creation retry occurs.
+
+Run and Submit fail closed if quota storage is unavailable. Existing request rate limits remain. The concurrent-job limit and active formal-job tracking remain process-local; use a single Node instance for a strict global limit of three until distributed concurrency control is added. The quota budgets themselves are serialized in MySQL across instances. Review safe aggregate usage through `executionQuota.summary(userId)` from server-side diagnostics only; threshold warnings contain counts and window names, not code or secrets.
+
+If the migration fails partway, stop execution, inspect which objects exist, and restore from the backup or finish the reviewed statements manually before enabling execution. Do not drop partial tables while they contain accounting data.

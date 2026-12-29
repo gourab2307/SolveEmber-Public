@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 112" fill="none" role="img" aria-label="SolveEmber flame mark">
+  <defs><linearGradient id="ember" x1="12" y1="8" x2="86" y2="106" gradientUnits="userSpaceOnUse"><stop stop-color="#FFB454"/><stop offset=".52" stop-color="#FF8A32"/><stop offset="1" stop-color="#FF7043"/></linearGradient></defs>
+  <path d="M47 2c12 17 5 29-3 40 10-3 17-13 20-22 0 16 10 22 18 32 8 10 9 23 9 29L59 110V80l16-15-27-24-27 24 16 15v30L5 81c0-12 6-22 15-30 20-17 36-31 27-49Z" fill="url(#ember)"/>
+  <path d="m48 50 11 18-11 18-11-18 11-18Z" fill="#FFB454"/>
+</svg>

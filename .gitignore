@@ -1,0 +1,139 @@
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Node & Frontend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+frontend/dist/
+frontend/dist-ssr/
+*.local
+
+# IDEs & OS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+Thumbs.db
+ehthumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Sandbox temporary execution files
+scratch/
+sandbox_temp/
+temp_execution/
+
+# TiDB cloud credentials
+server/.env.tidb-test
+
+# Additional environment protection
+.env.*
+!.env.example
+
+# Database backups
+codebench_cpp_before*.sql
+*.sql.bak
+*.sql.gz
+*.dump
+*.bak
+*.backup
+*backup*.sql
+*dump*.sql
+*.db
+*.sqlite
+*.sqlite3
+
+# Sensitive keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+
+# Generated diagnostics and test output
+*.log
+logs/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+
+# Legacy Flask application and DBMS coursework sources (retained locally)
+/backend/
+/run_all.sh
+/database/data/
+/database/schema/
+/database/queries/
+/database/functions/
+/database/procedures/
+/database/triggers/
+/database/views/
+/database/cursors/
+/database/seed_data/
+/database/init_all.sql
+/database/cpp_migration/extract_data.py
+
+# Legacy root Flask configuration; the active template is server/.env.example
+/.env.example
+
+# Private production catalog and judge fixtures; these are already present in
+# the current private Git history and require a fresh-history public release.
+/database/cpp_migration/data/*.json
+/database/cpp_migration/migrations/05_problem_contract_corrections.json
+/database/cpp_migration/migrations/06_oracle_cases.json
+/database/cpp_migration/migrations/07_hard_case_expansion.json
+/database/cpp_migration/migrations/08_medium_cases_first_60.json
+/database/cpp_migration/migrations/09_medium_cases_remaining_60.json
+/database/cpp_migration/migrations/10_easy_cases_expansion.json
+/server/scripts/build-*-case-manifest.py
+/server/test/*-compile.test.js
+/server/test/judge.test.js
+/server/test/corrected-data-migration.test.js
+/server/test/expanded-test-case-migration.test.js
+/docs/CPP_PROBLEM_MIGRATION.md
+/docs/TEST_COVERAGE_AUDIT.md
+/docs/REVIEW_DEMO_CHECKLIST.md
+
+# Disposable local sample-database verification
+/.local-db-test*/

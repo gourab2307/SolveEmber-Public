@@ -1,0 +1,7 @@
+.workspace-tool, .workspace-icon { display:inline-flex; align-items:center; justify-content:center; gap:.4rem; min-height:2rem; border-radius:.5rem; padding:.35rem .55rem; color:#e9e9eb; white-space:nowrap; transition:background-color .15s ease; }
+.workspace-tool:hover:not(:disabled), .workspace-icon:hover:not(:disabled) { background-color:#303136; }
+.workspace-tool.bg-ember-coral { color:#111; }
+.workspace-tool.bg-ember-coral:hover:not(:disabled) { background-color:#ff855f; }
+.workspace-icon:disabled { opacity:.45; }
+.workspace-tool:focus-visible, .workspace-icon:focus-visible { outline:2px solid #ff7043; outline-offset:2px; }
+@media (max-width:639px) { .workspace-tool, .workspace-icon { padding:.35rem .45rem; } }
